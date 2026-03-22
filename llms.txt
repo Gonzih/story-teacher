@@ -1,0 +1,35 @@
+# story-teacher MCP Server
+
+An MCP server that wraps AI conversations with children aged 5–12 in interactive, educational choose-your-own-adventure stories. Learning objectives are embedded invisibly in narratives.
+
+## Tools
+
+- `start_story(profileId, ageGroup, storyType?)` — Begin a story session, returns intro + first question
+- `answer(sessionId, answer)` — Submit answer, get story continuation + next question
+- `get_story_types()` — List all 6 story worlds
+- `get_session_summary(sessionId)` — Session recap for parents
+- `get_progress(profileId)` — Full learning history, streaks, points
+
+## Story Worlds
+
+1. **number-kingdom** — Math adventures (arithmetic, geometry, fractions, algebra) for ages 5–12
+2. **science-ship** — Physics, biology, chemistry, astronomy for ages 7–11
+3. **time-traveler** — Ancient Egypt, Medieval Europe, American Revolution for ages 8–12
+4. **word-wizard** — Vocabulary, prefixes, metaphors, context clues for ages 6–10
+5. **coding-quest** — if/else, loops, algorithms, functions, patterns for ages 9–12
+6. **eco-explorer** — Ecosystems, food chains, water cycle, climate for ages 7–11
+
+## Adaptive Difficulty
+
+- 3 consecutive wrong answers: simpler segment + extra hint
+- 5 consecutive correct: stretch/harder segment
+- Never breaks story immersion, never says "wrong"
+
+## Data
+
+SQLite stored at `~/.story-teacher/story-teacher.db`. Three tables: sessions, answers, profiles.
+
+## Requirements
+
+- `ANTHROPIC_API_KEY` — used for `claude-opus-4-6` with adaptive thinking (streaming)
+- Node.js 18+
